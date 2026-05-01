@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر رانسي الشامل</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الواجهة الرئيسية للمتجر -->
+    <div class="wrapper" id="main-store">
+        <div class="header-box">
+            <div class="img-box-1">
+                <img src="Img1.PNG" alt="صورة 1">
+            </div>
+            <div class="img-box-2">
+                <img src="Img2.PNG" alt="صورة 2">
+            </div>
+        </div>
+
+        <div class="img-box-3">
+            <img src="Img3.PNG" alt="صورة 3">
+        </div>
+
+        <div class="img-box-4">
+            <img src="Img4.PNG" alt="صورة 4">
+        </div>
+
+        <div class="services-container">
+            <!-- فتح إنستقرام -->
+            <div class="img-box-grid active-link" onclick="openServices('instagram-services')">
+                <img src="Img6.PNG" alt="خدمات إنستقرام">
+            </div>
+            <!-- فتح فيسبوك (Img5) -->
+            <div class="img-box-grid active-link" onclick="openServices('facebook-services')">
+                <img src="Img5.PNG" alt="خدمات فيسبوك">
+            </div>
+            <div class="img-box-grid"><img src="Img8.PNG" alt="صورة 8"></div>
+            <div class="img-box-grid"><img src="Img7.PNG" alt="صورة 7"></div>
+        </div>
+    </div>
+
+    <!-- واجهة خدمات إنستقرام -->
+    <div class="wrapper-services" id="instagram-services">
+        <button class="back-btn" onclick="backToMain()">العودة للمتجر الرئيسي</button>
+        <div class="header-section"><img src="imgg1.PNG" alt="هيدر إنستقرام"></div>
+        <div class="title-section"><img src="imgg2.PNG" alt="اختر الخدمة"></div>
+        <div class="grid-services">
+            <div class="item-service"><img src="imgg3.PNG"></div>
+            <div class="item-service"><img src="imgg4.PNG"></div>
+            <div class="item-service"><img src="imgg5.PNG"></div>
+            <div class="item-service"><img src="imgg6.PNG"></div>
+            <div class="item-service"><img src="imgg7.PNG"></div>
+            <div class="item-service"><img src="imgg8.PNG"></div>
+            <div class="item-service full-width"><img src="imgg9.PNG"></div>
+        </div>
+    </div>
+
+    <!-- واجهة خدمات فيسبوك (الجديدة) -->
+    <div class="wrapper-services" id="facebook-services">
+        <button class="back-btn fb-theme" onclick="backToMain()">العودة للمتجر الرئيسي</button>
+        <div class="header-section"><img src="fb1.PNG" alt="هيدر فيسبوك"></div>
+        <div class="title-section"><img src="fb2.PNG" alt="اختر الخدمة"></div>
+        <div class="grid-services">
+            <!-- الـ 4 خدمات المطلوبة لفيسبوك -->
+            <div class="item-service"><img src="fb3.PNG"></div>
+            <div class="item-service"><img src="fb4.PNG"></div>
+            <div class="item-service"><img src="fb5.PNG"></div>
+            <div class="item-service"><img src="fb6.PNG"></div>
+        </div>
+    </div>
+
+    <script>
+        function openServices(serviceId) {
+            document.getElementById('main-store').style.display = 'none';
+            // إخفاء أي واجهة خدمات أخرى مفتوحة لضمان عدم التداخل
+            document.querySelectorAll('.wrapper-services').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById(serviceId).style.display = 'flex';
+            document.body.style.backgroundColor = "#ffffff"; 
+            window.scrollTo(0, 0);
+        }
+
+        function backToMain() {
+            document.getElementById('main-store').style.display = 'flex';
+            document.querySelectorAll('.wrapper-services').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.body.style.backgroundColor = "#272727"; 
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
